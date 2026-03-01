@@ -1,0 +1,8 @@
+
+POST http://localhost:3000/file/upload HTTP/1.1
+content-type: application/json
+
+{
+    "title": "Sample Title",
+    "content": "Sample content for the uploaded file."
+}
