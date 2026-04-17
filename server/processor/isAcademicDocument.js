@@ -1,11 +1,11 @@
 import { config } from "dotenv";
 config();
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import { text } from "express";
 
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
 export const isAcademicDocument = async (textSample) => {
-    const model = genAI.getGenerativeModel({ model: "gemini-3-flash-preview" });
-    console.log("Classifying document...");
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
     const prompt = `
         Classify the following text.
 
@@ -13,7 +13,25 @@ export const isAcademicDocument = async (textSample) => {
             {
             "isAcademic": true or false,
             "category": "RESEARCH | NOTES | RESUME | EXAM | TEXTBOOK | NONE",
+            "examType": "MIDTERM | FINAL"
             "confidence": number between 0 and 1 floating point
+            "branch": "ECE | CSE | AI" 
+            "courseCode": string (e.g. CSTxxx| ECTxxx)(if applicable)
+            "year": number (e.g. 2023)(if applicable)
+            "semester": "even | odd"(if applicable)
+            "title":"name of the related document"
+            "description":"small 200 character description"
+            }
+
+        Where:    
+        - If isAcademic is false, category must be "NONE" and confidence should be close to 0.
+        - If isAcademic is true, categorize into one of RESEARCH, NOTES, EXAM, TEXTBOOK based on the content. Confidence should reflect certainty (0 = unsure, 1 = very sure).
+             if academic also provide branch ECE, CSE, AI.
+
+            if category is Exam then also include examType": MIDTERM | FINAL and Year
+
+
+
             }
 
         Rules:
@@ -28,10 +46,9 @@ export const isAcademicDocument = async (textSample) => {
     const result = await model.generateContent(prompt);
     const response = result.response.text()
     const parsedResponse = safeParse(response);
-
-    console.log(result.response.text());
-
-    return parsedResponse.isAcademic;
+    console.log("Parsed Response:", parsedResponse);
+    return parsedResponse;
+    // return { isAcademic: true, category: "RESEARCH", confidence: 0.95, branch: "CSE", courseCode: "CST101", year: 2023, semester: "odd" }
 };
 
 function safeParse(output) {
@@ -55,3 +72,4 @@ function safeParse(output) {
         };
     }
 }
+

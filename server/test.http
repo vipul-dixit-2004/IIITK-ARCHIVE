@@ -1,8 +1,25 @@
 
-POST http://localhost:3000/file/upload HTTP/1.1
+GET http://localhost:3000/file?query=ece+question+paper HTTP/1.1
+content-type: application/json
+{
+    "query": "ece"
+}
+
+
+POST http://localhost:3000/file/search HTTP/1.1
 content-type: application/json
 
-{
-    "title": "Sample Title",
-    "content": "Sample content for the uploaded file."
+{  
+    "fileId": "1775110288669-1._Recoverability_in_DBMS.pdf",
+  "query": "what is recoverability in DBMS?",
+  "topK": 4
 }
+
+# POST http://localhost:3000/file/upload HTTP/1.1
+# content-type: application/json
+
+# {
+#     "title": "Sample Title",
+#     "content": "Sample content for the uploaded file."
+# }
+

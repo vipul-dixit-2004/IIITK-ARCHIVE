@@ -12,19 +12,23 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "@langchain/classic": "^1.0.27",
-    "@langchain/community": "^1.1.27",
-    "@langchain/core": "^1.1.38",
-    "@langchain/google-genai": "^2.1.26",
-    "@langchain/openai": "^1.4.1",
-    "@langchain/textsplitters": "^1.0.1",
+    "@langchain/community": "^1.0.6",
+    "@langchain/core": "^1.0.6",
+    "@langchain/google-genai": "^1.0.3",
+    "@langchain/langgraph": "^1.0.6",
+    "@langchain/langgraph-checkpoint": "^1.0.0",
+    "@langchain/textsplitters": "^1.0.0",
+    "chromadb": "^3.4.3",
+    "cloudinary": "^2.9.0",
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
-    "langchain": "^1.2.39",
+    "hnswlib-node": "^3.0.0",
+    "langchain": "^1.0.6",
     "mongoose": "^9.3.3",
     "multer": "^2.1.1",
     "nodemon": "^3.1.14",
-    "pdf-parse": "^1"
+    "pdf-parse": "^1",
+    "tesseract.js": "^7.0.0"
   }
 }

@@ -2,8 +2,15 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import contentRouter from './router/content.js';
+import { ensureVectorStoreDirectory } from './processor/langchainUtils.js';
+import connectDB from './utils/connectToDb.js';
+import { v2 as cloudinary } from 'cloudinary';
+import { cloundConfig } from './utils/cloudinaryConfig.js';
 
 dotenv.config();
+connectDB();
+cloudinary.config(cloundConfig);
+ensureVectorStoreDirectory();
 
 
 const app = express();
