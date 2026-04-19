@@ -44,10 +44,7 @@ const metadataSchema = new mongoose.Schema(
             type: Number,
             min: [1900, "Year must be 1900 or later"],
             max: [2100, "Year cannot exceed 2100"],
-            validate: {
-                validator: Number.isInteger,
-                message: "Year must be an integer",
-            },
+
         },
         semester: {
             type: String,
@@ -56,10 +53,6 @@ const metadataSchema = new mongoose.Schema(
             type: String,
             trim: true,
             uppercase: true,
-            match: [
-                /^[A-Z]{2,5}\d{3,5}$/,
-                "Course code must follow the pattern like CS101, ECE2001",
-            ],
         },
         branch: {
             type: String,
@@ -77,10 +70,6 @@ const metadataSchema = new mongoose.Schema(
         tags: {
             type: [String],
             default: [],
-            validate: {
-                validator: (v) => v.length <= 20,
-                message: "Cannot have more than 20 tags",
-            },
         },
     },
     { _id: false }
